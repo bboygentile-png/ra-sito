@@ -1,9 +1,9 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Lo Specchio · il libro di Marco Gentile</title>
 <meta property="og:title" content="Lo Specchio · il libro di Marco Gentile">
-<meta property="og:description" content="Una persona che ti conosce bene ha pensato a te. Dentro trovi perché, proprio quando sei a un passo, qualcosa torna indietro. E come restare lì.">
+<meta property="og:description" content="Una persona che ti conosce bene ha pensato a te: dal suo link Lo Specchio è a 27 € con tutti i bonus, più un regalo di Marco. Dentro trovi perché, proprio quando sei a un passo, qualcosa torna indietro. E come restare lì.">
 <meta property="og:image" content="https://d1yei2z3i6k35z.cloudfront.net/11076033/6ad38f8e9fc786.10788658_Lo-Specchio-copertina.jpg"><meta property="og:type" content="website">
-<!-- REFERRAL «Regala Lo Specchio» (Marco 12/12/2026). Con ?r=CODICE: l'amico va alla pagina del libro e il codice arriva al checkout Systeme
+<!-- REFERRAL «Consiglia Lo Specchio a chi ami» (Marco 12/12/2026; /regala e /consiglia sono la stessa pagina). Con ?r=CODICE: l'amico va alla pagina del libro e il codice arriva al checkout Systeme
      (sourceURL del contatto). Senza ?r: chi ha comprato scrive la sua email e ottiene il suo link personale.
      Il codice si calcola come in strumenti/referral/referral.py del repo hub (sha256 di SALE+email, 8 caratteri): tenerli uguali. -->
 <script>(function(){var m=location.search.match(/[?&]r=([a-z0-9]{4,20})/i);if(m){location.replace('https://realityarchitecture.it/lo-specchio/?ref='+m[1].toLowerCase()+'&utm_source=passaparola&utm_medium=regalo&utm_campaign=referral'+location.hash)}})()</script>
@@ -19,10 +19,11 @@ input{width:100%;font:400 17px Poppins,Arial,sans-serif;padding:13px 14px;border
 button,.btn{display:block;width:100%;text-align:center;font:600 17px Poppins,Arial,sans-serif;padding:14px;border:0;border-radius:10px;background:var(--v);color:#fff;cursor:pointer;text-decoration:none;margin:10px 0 0}
 .btn.wa{background:#1f8f4e}#esito{display:none}#link{font:600 16px/1.4 Poppins,Arial,sans-serif;color:var(--v);background:#F4ECDF;border-radius:10px;padding:12px 14px;word-break:break-all;margin:8px 0 0}
 .small{font-size:14px;color:#6d6377}</style></head>
-<body><div class="w"><div class="top">Lo Specchio · Regalalo</div>
-<h1>Regala Lo Specchio a una persona a cui tieni</h1>
+<body><div class="w"><div class="top">Lo Specchio · Consiglialo</div>
+<h1>Consiglia Lo Specchio a chi ami</h1>
 <p>Mentre leggevi, ti è venuto in mente qualcuno? Un'amica, un fratello, un collega che arriva a un passo e poi torna sempre allo stesso punto.</p>
-<p>Mandagli il tuo link personale. Prende il libro alle stesse condizioni della pagina, e per ringraziarti sblocco io qualcosa per te, in automatico:</p>
+<p>Mandagli il tuo link personale. Dal tuo link prende il libro a 27 € con tutti e 6 i bonus, e in più riceve da me un regalo che non trova da nessun'altra parte: «Il no che non ti costa», 7 frasi per dire no senza perdere la persona.</p>
+<p>E per ringraziare te, sblocco io qualcosa in automatico:</p>
 <ul>
 <li><b>1 persona</b> prende il libro dal tuo link → ti si apre <b>l'audiolibro</b>, tutto Lo Specchio letto con la mia voce, da ascoltare in macchina o prima di dormire.</li>
 <li><b>3 persone</b> → ti apro <b>La Mappa</b>: il passo dopo il libro, per vivere ogni giorno quello che hai letto.</li>
@@ -34,13 +35,13 @@ button,.btn{display:block;width:100%;text-align:center;font:600 17px Poppins,Ari
 <div id="esito"><label>Il tuo link personale</label><div id="link"></div>
 <button type="button" id="copia">Copia il link</button><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Mandalo su WhatsApp</a>
 <p class="small" style="margin-top:12px">Usa proprio l'email dell'acquisto: è così che riconosco chi arriva da te.</p></div></div>
-<p>Grazie. Un libro arriva meglio quando lo porta una persona di cui ti fidi.</p>
+<p>Grazie. Un libro arriva meglio quando te lo consiglia una persona di cui ti fidi.</p>
 <p>Marco</p></div>
 <script>(function(){var SALE='regala-lo-specchio:',A='abcdefghijkmnpqrstuvwxyz23456789';
 function cod(e){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALE+e.trim().toLowerCase())).then(function(b){var u=new Uint8Array(b),n=0;for(var i=0;i<5;i++)n=n*256+u[i];var s='';for(var j=0;j<8;j++){s+=A[Math.floor(n/Math.pow(2,35-5*j))%32]}return s})}
 var f=document.getElementById('f');f.addEventListener('submit',function(ev){ev.preventDefault();var e=document.getElementById('em').value;if(!/.+@.+\..+/.test(e))return;
-cod(e).then(function(c){var l='https://realityarchitecture.it/regala?r='+c;document.getElementById('link').textContent=l;
-document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Ho letto Lo Specchio di Marco Gentile e ho pensato a te. Te lo lascio qui: '+l);
+cod(e).then(function(c){var l='https://realityarchitecture.it/consiglia?r='+c;document.getElementById('link').textContent=l;
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Ho letto Lo Specchio di Marco Gentile e ho pensato a te. Dal mio link lo prendi a 27 € con tutti i bonus, più un regalo in più da parte sua: '+l);
 document.getElementById('esito').style.display='block';try{localStorage.setItem('ra_regalo_link',l)}catch(x){}})});
 document.getElementById('copia').addEventListener('click',function(){var t=document.getElementById('link').textContent,b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiato'},function(){var r=document.createRange();r.selectNode(document.getElementById('link'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selezionato: tieni premuto e copia'})});
 try{var p=location.search.match(/[?&]e=([^&]+)/);if(p){document.getElementById('em').value=decodeURIComponent(p[1]);f.requestSubmit()}}catch(x){}})()</script>
