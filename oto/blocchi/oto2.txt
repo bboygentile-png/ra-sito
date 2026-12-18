@@ -131,6 +131,8 @@ function veri(){return [].slice.call(document.querySelectorAll('button,a')).filt
 var aperto=!document.querySelector('[data-dopo]').hidden;function aggiorna(){veri().forEach(function(x){x.style.display=aperto?'':'none'})}
 document.addEventListener('ra-mostra',function(){aperto=true;aggiorna()});var g=0,iv=setInterval(function(){aggiorna();if(++g>40)clearInterval(iv)},250);aggiorna();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#ra-si"],a[href="#ra-no"]');if(!a)return;e.preventDefault();var si=a.getAttribute('href')==='#ra-si';if(!premi(si?SI:NO)){var f=document.querySelector('[id^="payment-"]');if(f)f.scrollIntoView({behavior:'smooth'})}})})();</script>
+<style>section:has(.ov){padding:0!important;background:transparent!important}[id^="row-"]:has(.ov){padding:0!important}
+section:has([id^="payment-button"]):not(:has(.ov)){position:absolute!important;left:-9999px!important;top:0;width:600px!important;height:1px;overflow:hidden}</style>
 <script>(function(){var P={pagina:'oto2',versione:'vsl'};function manda(e){var n=0;(function px(){if(window.fbq){fbq('trackCustom',e,P);return}if(++n<20)setTimeout(px,1500)})()}
 manda('OtoVista');document.addEventListener('ra-mostra',function(){manda('OtoInvito')},{once:true})})();</script>
 <!-- MATE · pixel + banner cookie per le pagine Systeme senza quiz (checkout, OTO, grazie). Va nel "codice header" della pagina.
