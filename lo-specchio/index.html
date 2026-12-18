@@ -473,20 +473,24 @@ function px(){if(fatto||ck()!=='si')return;fatto=1;
  fbq('init',PIXEL_ID);fbq('track','PageView');
  var ev=window.MATE_EVENTO;if(ev&&ev.nome){var k='mate_ev_'+ev.nome+'_'+location.pathname;var gia=0;try{gia=sessionStorage.getItem(k)}catch(e){}
   if(!gia){fbq('track',ev.nome,ev.valore?{value:ev.valore,currency:'EUR',content_name:ev.prodotto||''}:{});try{sessionStorage.setItem(k,'1')}catch(e){}}}}
+/* Microsoft Clarity (18/12, Marco): solo per chi accetta con il testo che lo nomina (mate_clarity=1), mai per i vecchi consensi dati solo a Meta */
+function cl(){try{if(window.clarity||ck()!=='si'||localStorage.getItem('mate_clarity')!=='1'||localStorage.getItem('ra_interno'))return;
+ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script','zuzt55sw24');
+ window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})}catch(e){}}
 function raCkSpazio(d){var b=document.body,s=window.__raCkS;if(s){removeEventListener('scroll',s);removeEventListener('resize',s);window.__raCkS=null}if(!b)return;if(!d){if(b.hasAttribute('data-ra-pb')){b.style.paddingBottom=b.getAttribute('data-ra-pb');b.removeAttribute('data-ra-pb')}return}if(!b.hasAttribute('data-ra-pb'))b.setAttribute('data-ra-pb',b.style.paddingBottom||'');s=function(){if(!d.isConnected)return;var o=0;[].forEach.call(document.querySelectorAll('#raBarra,.ra-barra,#mate-bar'),function(x){var r=x.getBoundingClientRect(),p=getComputedStyle(x).position;if(r.height&&(p=='fixed'||p=='sticky')&&r.top<innerHeight&&r.bottom>innerHeight-4)o=Math.max(o,innerHeight-r.top)});d.style.bottom=(12+o)+'px';b.style.paddingBottom=(d.offsetHeight+24+o)+'px'};window.__raCkS=s;addEventListener('scroll',s,{passive:true});addEventListener('resize',s);s();setTimeout(s,400)}
 function banner(){if(ck()||document.getElementById('mate-ck'))return;
  var d=document.createElement('div');d.id='mate-ck';
  d.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(29,26,23,.96);color:#FBF7F0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font:13px/1.35 Poppins,system-ui,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center');
  /* 19/10 (Marco via COO): barra sottile in basso invece del riquadro; i due pulsanti restano uguali per peso e colore del bordo (Garante 2021) */
- d.innerHTML='<span style="flex:1 1 200px;min-width:0">Mi aiuti con un clic? I cookie di Meta mi dicono quali annunci e quali parti di questa pagina sono utili, così miglioro ciò che non funziona. Scegli tu. <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:#C9973F">Informativa</a></span>'+
+ d.innerHTML='<span style="flex:1 1 200px;min-width:0">Mi aiuti con un clic? Meta e Microsoft Clarity mi mostrano quali annunci funzionano e come si usa questa pagina (scorrimento e clic). Scegli tu. <a href="/misura/" target="_blank" rel="noopener" style="color:#C9973F">Cosa misuro</a> · <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:#C9973F">Informativa</a></span>'+
   '<span style="display:flex;gap:8px"><button data-ck="si" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Accetto</button><button data-ck="no" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Rifiuto</button></span>';
- d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;ckSet(v);d.remove();raCkSpazio(null);if(v==='si')px()});
+ d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;ckSet(v);d.remove();raCkSpazio(null);try{if(v==='si')localStorage.setItem('mate_clarity','1');else localStorage.removeItem('mate_clarity')}catch(x){}if(v==='si'){px();cl()}});
  document.body.appendChild(d);raCkSpazio(d)}
 /* «Preferenze cookie» nel footer: cancella la scelta e i cookie di Meta, poi rimostra il banner (se il pixel era già partito ricarica, così resta spento) */
-window.raCookie=function(){var era=fatto;try{localStorage.removeItem('mate_cookie')}catch(e){}try{document.cookie='mate_cookie=x; domain=.realityarchitecture.it; path=/; SameSite=Lax; Secure; max-age=15552000'}catch(e){}
- var h=location.hostname.replace(/^www\./,'');['_fbp','_fbc'].forEach(function(n){[h,'.'+h,location.hostname].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain='+d});document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'});
+window.raCookie=function(){var era=fatto||window.clarity;try{localStorage.removeItem('mate_clarity')}catch(e){}try{localStorage.removeItem('mate_cookie')}catch(e){}try{document.cookie='mate_cookie=x; domain=.realityarchitecture.it; path=/; SameSite=Lax; Secure; max-age=15552000'}catch(e){}
+ var h=location.hostname.replace(/^www\./,'');['_fbp','_fbc','_clck','_clsk'].forEach(function(n){[h,'.'+h,location.hostname].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain='+d});document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'});
  if(era){location.reload();return}var v=document.getElementById('mate-ck');if(v)v.remove();banner()};
-function dopo(fn){requestAnimationFrame(function(){setTimeout(fn,0)})}dopo(px);
+function dopo(fn){requestAnimationFrame(function(){setTimeout(fn,0)})}dopo(px);dopo(cl);
 if(document.readyState==='complete')setTimeout(banner,300);else{window.addEventListener('load',function(){setTimeout(banner,300)});setTimeout(banner,3500)}
 })();
 </script>
