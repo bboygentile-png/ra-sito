@@ -478,7 +478,7 @@ function banner(){if(ck()||document.getElementById('mate-ck'))return;
  var d=document.createElement('div');d.id='mate-ck';
  d.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(29,26,23,.96);color:#FBF7F0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font:13px/1.35 Poppins,system-ui,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center');
  /* 19/10 (Marco via COO): barra sottile in basso invece del riquadro; i due pulsanti restano uguali per peso e colore del bordo (Garante 2021) */
- d.innerHTML='<span style="flex:1 1 200px;min-width:0">Mi aiuti con un clic? I cookie di Meta mi dicono quali annunci sono utili, così li mostro meno a chi non interessano. Scegli tu. <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:#C9973F">Informativa</a></span>'+
+ d.innerHTML='<span style="flex:1 1 200px;min-width:0">Mi aiuti con un clic? I cookie di Meta mi dicono quali annunci e quali parti di questa pagina sono utili, così miglioro ciò che non funziona. Scegli tu. <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:#C9973F">Informativa</a></span>'+
   '<span style="display:flex;gap:8px"><button data-ck="si" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Accetto</button><button data-ck="no" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Rifiuto</button></span>';
  d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;ckSet(v);d.remove();raCkSpazio(null);if(v==='si')px()});
  document.body.appendChild(d);raCkSpazio(d)}
@@ -522,4 +522,26 @@ if(emb){var s=document.createElement('style');s.textContent='.ra-top,#raBarra,.r
 var ul=0;function h(){var n=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);if(n!==ul){ul=n;try{parent.postMessage({raLibroH:n},location.origin)}catch(e){}}}
 setInterval(h,700);addEventListener('load',h);h();}
 }catch(e){}})();</script>
+<!-- CRO 18/12 (Marco): punti di controllo della pagina. Ognuno parte una volta sola per visita e SOLO con i cookie accettati (usa il pixel già presente). Per escludere le nostre visite: localStorage ra_interno=1. Si leggono con strumenti/cro/leggi.py nella repo del COO. -->
+<script>
+(function(){try{
+if(/[?&]embed=1/.test(location.search))return;try{if(localStorage.getItem('ra_interno'))return}catch(x){}
+var fatti={},coda=[];
+function manda(){while(window.fbq&&coda.length)fbq('trackCustom',coda.shift(),{pagina:'lo-specchio'})}
+function segna(n){if(fatti[n])return;fatti[n]=1;coda.push(n);manda()}
+var sec=0,tm=setInterval(function(){manda();if(document.visibilityState!=='visible')return;sec++;if(sec===10)segna('LS_T010');if(sec===30)segna('LS_T030');if(sec===60)segna('LS_T060');if(sec===180)segna('LS_T180')},1000);
+var tappe=[['LS_P1_CosE',"Cos'è Lo Specchio"],['LS_P2_Storia','Ecco come sono passato'],['LS_P3_Testimonianze','Cosa mi scrivono le persone'],['LS_P4_Differenza','Vuoi sapere qual è la differenza'],['LS_P5_Promessa','E sai una cosa'],['LS_P6_Contenuto',"Ecco cos'altro scoprirai"],['LS_P7_Bonus','Insieme al libro ricevi'],['LS_P8_Garanzia','E prima di scaricare']];
+function via(){
+ var h=[].slice.call(document.querySelectorAll('h2')),oss=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){segna(e.target.getAttribute('data-ls'));oss.unobserve(e.target)}})},{threshold:0.5});
+ function pulito(s){return s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()}
+ tappe.forEach(function(x){for(var i=0;i<h.length;i++)if(pulito(h[i].textContent).indexOf(x[1])===0){h[i].setAttribute('data-ls',x[0]);oss.observe(h[i]);return}});
+ var pr=[].slice.call(document.querySelectorAll('a[href*="lo-specchio-acquista"]')).filter(function(a){return /27\s*€/.test(a.textContent)&&!a.closest('#raBarra')})[0];
+ if(pr){pr.setAttribute('data-ls','LS_P_Prezzo');oss.observe(pr)}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',via);else via();
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lo-specchio-acquista"]');if(!a)return;
+ if(a.closest('#raBarra')){segna('LS_Clic_Barra');return}
+ var q=(a.getBoundingClientRect().top+scrollY)/document.documentElement.scrollHeight;segna(q<.2?'LS_Clic_Inizio':q<.6?'LS_Clic_Meta':'LS_Clic_Fine')},true);
+}catch(x){}})();
+</script>
 </body></html>
