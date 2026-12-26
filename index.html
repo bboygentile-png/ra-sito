@@ -29,7 +29,7 @@
 <link rel="preload" href="fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero-900.webp" as="image" type="image/webp" media="(max-width: 899px)">
 <link rel="preload" href="img/hero-1536.webp" as="image" type="image/webp" media="(min-width: 900px)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2612">
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -55,7 +55,7 @@
       "jobTitle": "Mentor",
       "url": "https://realityarchitecture.it/marco-gentile/",
       "description": "Accompagna le persone a cambiare identità e contenitore in tutte le aree della vita: relazioni, corpo, lavoro, modo di vivere. Autore del libro Lo Specchio.",
-      "sameAs": ["https://www.facebook.com/MarcoIXM", "https://www.instagram.com/marco.moneymentor/"],
+      "sameAs": ["https://www.facebook.com/MarcoIXM", "https://www.instagram.com/marcogentile.ra/", "https://www.tiktok.com/@marco.moneymentor", "https://www.youtube.com/@marcoixm", "https://www.linkedin.com/in/marco-gentile-sblocco/"],
       "image": "https://realityarchitecture.it/img/marco-900.jpg",
       "worksFor": {"@id": "https://realityarchitecture.it/#org"},
       "knowsLanguage": "it"
@@ -86,9 +86,10 @@
       <a href="#marco">Chi è Marco</a>
       <a href="#percorso">Il percorso</a>
       <a href="#risorse">Risorse</a>
-      <a href="#storie">Storie</a>
+      <a class="menu__storie" href="#storie">Storie</a>
       <a href="#faq">Domande</a>
       <a href="https://www.realityarchitecture.it/blog">Blog</a>
+      <a class="menu__call" href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=menu">Prenota una chiamata</a>
       <a class="btn btn--oro btn--sm menu__cta" href="https://www.realityarchitecture.it/test-allineamento?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=quiz">Fai il quiz</a>
     </nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span></button>
@@ -110,10 +111,10 @@
   <div class="wrap hero__in">
     <p class="eyebrow reveal">Il metodo di Marco Gentile</p>
     <h1 class="hero__t reveal" id="hero-t" style="--d:.08s">Ci arrivi vicino.<br><span class="oro-i">Poi qualcosa<br class="br-d"> ti riporta indietro.</span></h1>
-    <p class="hero__lead reveal" style="--d:.16s">Con i soldi, con il corpo, con le persone che ami. Non è sfortuna e non è carattere: è un punto di ritorno, tarato dentro di te. Si vede. E si sposta.</p>
+    <p class="hero__lead reveal" style="--d:.16s">Il conto che finalmente respira, poi la multa. La terza settimana di allenamento, poi il frigo aperto alle undici di sera. La cena serena, poi la frase che punge. Non è sfortuna: è una parte di te che frena proprio quando sei a un passo. E si scioglie lì dove nasce, nel corpo.</p>
     <div class="hero__cta reveal" style="--d:.24s">
       <a class="btn btn--oro btn--lg" href="https://www.realityarchitecture.it/test-allineamento?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=quiz">Fai il quiz gratuito <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost btn--lg" href="#metodo">Come funziona</a>
+      <a class="btn btn--ghost btn--lg" href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=hero"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>Prenota una chiamata con il mio team</a>
     </div>
     <p class="hero__note reveal" style="--d:.32s"><span class="dot" aria-hidden="true"></span>Bastano pochi minuti: alla fine vedi dove scatta il tuo punto di ritorno.</p>
   </div>
@@ -131,20 +132,20 @@
       <article class="tri__c reveal" style="--d:.05s">
         <span class="tri__n" aria-hidden="true">01</span>
         <h3>Con i soldi</h3>
-        <p>Un mese buono, finalmente. Poi arriva la spesa imprevista e il conto torna esattamente dov’era.</p>
+        <p>Entra un cliente in più, fai due conti e respiri. Tre giorni dopo si rompe la macchina, e il conto è di nuovo quello di prima.</p>
       </article>
       <article class="tri__c reveal" style="--d:.12s">
         <span class="tri__n" aria-hidden="true">02</span>
         <h3>Con il corpo</h3>
-        <p>Tre settimane di costanza perfetta. Poi una cena, una settimana storta, e si ricomincia da lunedì.</p>
+        <p>Due settimane che mangi bene e ti alleni. Poi una sera sei in piedi davanti al frigo aperto, e non hai nemmeno fame.</p>
       </article>
       <article class="tri__c reveal" style="--d:.19s">
         <span class="tri__n" aria-hidden="true">03</span>
         <h3>Con le persone</h3>
-        <p>Le cose iniziano a girare, c’è serenità. Ed ecco la frase che punge, sempre nello stesso momento.</p>
+        <p>Con chi ami è tornata aria buona. Basta una frase, a cena, e quella notte dormite di schiena.</p>
       </article>
     </div>
-    <p class="claim reveal">Non ti manca sapere. Non ti manca ottenere.<br><strong>Ti manca un sistema interno capace di tenere quello che arriva.</strong></p>
+    <p class="claim reveal">Cambia la stanza. La stretta allo stomaco è sempre la stessa.<br><strong>Non ti serve un altro metodo. Ti serve sciogliere quella stretta nel momento esatto in cui arriva.</strong></p>
   </div>
 </section>
 
@@ -156,34 +157,46 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow reveal">Il metodo</p>
-      <h2 class="h2 reveal" id="met-t" style="--d:.06s">Il punto non è ottenere.<br><em>È tenere.</em></h2>
-      <p class="lead reveal" style="--d:.12s">Pensa a un termostato. Puoi aprire tutte le finestre che vuoi: dopo un po’ la stanza torna alla temperatura impostata. Dentro di te succede lo stesso. La testa capisce, si impegna, ci crede. Ma il livello resta tarato altrove.</p>
-      <p class="lead lead--oro reveal" style="--d:.18s">La buona notizia? Le impostazioni si cambiano.</p>
+      <h2 class="h2 reveal" id="met-t" style="--d:.06s">La testa ha capito da anni.<br><em>Il corpo no.</em></h2>
+      <p class="lead reveal" style="--d:.12s">Hai letto, ascoltato, preso appunti. Sai spiegare il tuo blocco meglio di chiunque. Poi arriva il momento vero (il bonifico grosso, la bilancia che scende, il «ti amo» detto per primo) e lo stomaco si chiude, il respiro si ferma, una voce dice «non è per me». Lì non comandano le idee: comanda il sistema nervoso. Per questo parlarne per ore non basta.</p>
+      <p class="lead lead--oro reveal" style="--d:.18s">Io lavoro lì sotto: nel corpo e nelle emozioni, in diretta. Niente chiacchiere.</p>
     </div>
 
     <div class="pilastri">
       <article class="pil reveal">
         <span class="pil__n" aria-hidden="true">I</span>
         <h3>Identità</h3>
-        <p>Chi credi di essere. Ogni risultato che va oltre quell’immagine ti sembra «non tuo». E il sistema, con calma, ti riporta dove ti riconosci.</p>
+        <p>La persona che senti di essere. Se dentro sei «quello che fa fatica», un mese da 5.000 euro ti mette in allarme invece di farti festa. E il corpo, senza chiederti il permesso, ti riporta dove ti riconosci.</p>
       </article>
       <article class="pil reveal" style="--d:.1s">
         <span class="pil__n" aria-hidden="true">II</span>
         <h3>Contenitore</h3>
-        <p>Quanto ti permetti di tenere: soldi, affetto, energia. Quando il contenitore si allarga, quello che arriva resta.</p>
+        <p>Quanto ti permetti di tenere prima che scatti l’allarme: soldi, affetto, energia, riposo. Quando si allarga, il cliente in più resta un cliente in più. E la cena serena resta serena.</p>
       </article>
     </div>
 
     <div class="prova reveal">
       <div class="prova__txt">
         <h3 class="h3">Il Momento-Prova</h3>
-        <p>È l’istante preciso in cui il termostato scatta. Arriva quasi sempre quando le cose iniziano ad andare bene. Quando impari a riconoscerlo, hai una scelta in mano.</p>
+        <p>È l’attimo esatto in cui la stretta arriva: quasi sempre quando le cose iniziano ad andare bene. Lo senti nel corpo prima di capirlo con la testa. Ed è lì che si lavora, mentre succede.</p>
       </div>
       <ol class="passi">
-        <li><span>1</span><div><strong>Vedi</strong><p>Riconosci il momento esatto in cui il nodo si stringe di nuovo.</p></div></li>
-        <li><span>2</span><div><strong>Sciogli</strong><p>Respiri, senti l’emozione che c’è sotto e lasci che il vecchio punto si sciolga.</p></div></li>
-        <li><span>3</span><div><strong>Lo vivi ogni giorno</strong><p>Pochi minuti al giorno per scegliere da dove ripartire, anche quando arriva il momento in cui prima tornavi indietro.</p></div></li>
+        <li><span>1</span><div><strong>Vedi</strong><p>Ti accorgi della stretta mentre arriva: la frase che ti dici, il punto del corpo dove si chiude.</p></div></li>
+        <li><span>2</span><div><strong>Sciogli</strong><p>Respiri dentro quella sensazione, le dai un nome (quasi sempre paura, tristezza o rabbia) e la senti allentarsi, invece di spingerla via.</p></div></li>
+        <li><span>3</span><div><strong>Lo vivi ogni giorno</strong><p>Dieci minuti la sera. E la volta dopo, davanti all’app della banca o a quella frase a cena, scegli da un posto nuovo.</p></div></li>
       </ol>
+    </div>
+
+    <div class="cambia reveal">
+      <h3 class="h3">Cosa può cambiare, in concreto</h3>
+      <ul>
+        <li>Apri l’app della banca alle 7 e 10 e il respiro resta dov’è. Nessuna stretta sotto lo sterno, nemmeno il giorno dell’affitto.</li>
+        <li>Arriva il mese buono e te lo godi, senza la vocina che sussurra «adesso succede qualcosa».</li>
+        <li>Passi la terza settimana di allenamento. Poi la quarta. Perché la sera, davanti al frigo, sai cosa fare con quel vuoto.</li>
+        <li>La frase che di solito riapre la stessa discussione ti arriva addosso, e la lasci cadere. Quella notte dormite abbracciati.</li>
+        <li>Alzi il prezzo, chiedi l’aumento, dici sì a quello che rimandi da anni. Senza dieci giorni di ansia prima.</li>
+        <li>E quando la stretta torna a bussare hai un gesto di pochi minuti per scioglierla. Senza ripartire da zero.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -202,9 +215,10 @@
       <h2 class="h2 reveal" id="mar-t" style="--d:.06s">Ci sono passato.<br><em>Per vent’anni.</em></h2>
       <div class="prosa reveal" style="--d:.12s">
         <p>Mi chiamo Marco Gentile. Sono padre e vivo in provincia di Verona.</p>
-        <p>Per anni ho girato in tondo. Con i soldi, con il corpo, con le persone. Ho provato di tutto: corsi di vendita e di marketing, affermazioni, meditazione, diete, piani di allenamento. Ogni volta che le cose andavano bene, qualcosa mi riportava indietro.</p>
-        <p>Finché ho smesso di chiedermi come sistemarmi. Il punto non era avere la mente «a posto». Era chi credevo di essere. E quanto, da quella persona, mi permettevo di tenere.</p>
-        <p>Oggi ho pace con i soldi, con il mio corpo e con le persone che amo. E ho un modo per ritrovarla ogni volta che la perdo. Ogni giorno uso su di me lo stesso lavoro che uso con le persone che seguo.</p>
+        <p>A 34 anni facevo venti ore di macchina per un workshop di danza da 500 euro. Torno a casa e per terra, nell’ingresso, ci sono due multe da più di 250 euro l’una. Mi sono ritrovato in ginocchio, a prendere a pugni il pavimento.</p>
+        <p>Avevo provato di tutto: tecniche di vendita, ipnosi, affermazioni, diete. Una volta ho fatto un mese da 17.000 euro. Poi tre mesi a zero. Ogni volta che le cose andavano bene, qualcosa mi riportava indietro.</p>
+        <p>È cambiato tutto quando ho smesso di cercare un metodo in più e sono andato a sentire cosa succedeva nel mio corpo proprio in quel momento. Oggi faccio mesi da 20.000 euro, dormo senza dolori alle spalle e la ragazza che stava per lasciarmi è mia moglie. <small class="q__nota">Risultati personali, non garantiti.</small></p>
+        <p>Ogni giorno uso su di me lo stesso lavoro che uso con le persone che seguo.</p>
       </div>
       <p class="firma reveal" aria-hidden="true">Marco</p>
       <ul class="fatti reveal">
@@ -249,8 +263,8 @@
         <h3>È per te se</h3>
         <ul>
           <li>Fai già tanto, e lo fai bene. Eppure torni sempre allo stesso punto.</li>
-          <li>Hai provato metodi, corsi, affermazioni: la testa ha capito, il livello è rimasto lì.</li>
-          <li>Vuoi tenere quello che arriva: soldi, costanza, serenità.</li>
+          <li>Hai provato metodi, libri, affermazioni: la testa ha capito, ma lo stomaco si chiude ancora nello stesso punto.</li>
+          <li>Vuoi che il mese buono resti buono: i soldi, la costanza, la serenità a casa.</li>
           <li>Preferisci un lavoro semplice e concreto, da portare nella tua giornata vera.</li>
           <li>Hai voglia di guardarti con onestà, con calma, senza giudicarti.</li>
         </ul>
@@ -281,12 +295,12 @@
     </div>
     <ol class="scala">
       <li class="gr reveal" style="--d:.0s"><span class="gr__n">1</span><span class="gr__tag">Gratis</span><h3>Il quiz</h3><p>Scopri dove scatta il tuo punto di ritorno.</p></li>
-      <li class="gr reveal" style="--d:.08s"><span class="gr__n">2</span><span class="gr__tag">Gratis</span><h3>Lo Specchio breve</h3><p>La mia storia e il metodo in tre passi.</p></li>
+      <li class="gr reveal" style="--d:.08s"><span class="gr__n">2</span><span class="gr__tag">Gratis</span><h3>Il Distillato</h3><p>Quindici pagine: trovi la frase che ti riporta indietro.</p></li>
       <li class="gr reveal" style="--d:.16s"><span class="gr__n">3</span><span class="gr__tag">Il libro</span><h3>Lo Specchio</h3><p>Il percorso che ho fatto io, dall’inizio.</p></li>
-      <li class="gr reveal" style="--d:.24s"><span class="gr__n">4</span><span class="gr__tag">Corso completo</span><h3>La Mappa</h3><p>Il metodo intero, passo passo.</p></li>
-      <li class="gr gr--top reveal" style="--d:.32s"><span class="gr__n">5</span><span class="gr__tag">Su candidatura</span><h3>Il percorso con Marco</h3><p>Lavoriamo insieme, in gruppo.</p></li>
+      <li class="gr reveal" style="--d:.24s"><span class="gr__n">4</span><span class="gr__tag">Il metodo intero</span><h3>La Mappa</h3><p>Tutto il metodo, passo passo, con la mia voce.</p></li>
+      <li class="gr gr--top reveal" style="--d:.32s"><span class="gr__n">5</span><span class="gr__tag">Chiamata gratuita</span><h3>Lavora con me</h3><p>Prima una chiamata con il mio team. Poi, se è il momento, ti seguo io.</p></li>
     </ol>
-    <p class="center reveal"><a class="btn btn--ghost" href="#risorse">Vedi tutte le risorse <span class="arrow" aria-hidden="true">↓</span></a></p>
+    <p class="center reveal"><a class="btn btn--ghost" href="#risorse">Vedi tutte le risorse <span class="arrow" aria-hidden="true">↓</span></a> <a class="btn btn--oro" href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=percorso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>Prenota una chiamata con il mio team</a></p>
   </div>
 </section>
 
@@ -319,16 +333,16 @@
         <a class="btn btn--line" href="https://realityarchitecture.it/lo-specchio/?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=libro">Scopri il libro <span class="arrow" aria-hidden="true">→</span></a>
       </article>
       <article class="card reveal" style="--d:.08s">
-        <p class="card__k">Il corso completo</p>
+        <p class="card__k">Il metodo completo</p>
         <h3>La Mappa</h3>
         <p>Il metodo che uso con chi lavora con me, messo in ordine: 3 moduli, 26 lezioni video, 27 schede e workbook, 7 audio guidati con la mia voce.</p>
         <a class="btn btn--line" href="https://www.realityarchitecture.it/la-mappa-corso-completo?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=la-mappa">Scopri La Mappa <span class="arrow" aria-hidden="true">→</span></a>
       </article>
       <article class="card card--scura reveal" style="--d:.16s">
-        <p class="card__k">Su candidatura</p>
-        <h3>Il percorso con Marco</h3>
-        <p>Reality Architecture è il mio lavoro con chi vuole risultati che restano. Leggo io ogni candidatura e ti rispondo entro 24 ore, per email. Niente telefonate. Se adesso non è il percorso giusto per te, te lo dico con chiarezza.</p>
-        <a class="btn btn--oro" href="https://www.realityarchitecture.it/candidatura?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=candidatura">Candidati <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="card__k">Chiamata gratuita · 40 minuti</p>
+        <h3>Lavora con me</h3>
+        <p>Prenota una chiamata con il mio team. In 40 minuti al telefono guardate insieme il punto preciso in cui ti fermi: la frase che ti dici, la sensazione nel corpo un attimo prima di mollare. E capisci se lavorare con me è il passo giusto adesso.</p>
+        <a class="btn btn--oro" href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=risorse"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>Prenota una chiamata con il mio team</a>
       </article>
     </div>
   </div>
@@ -344,15 +358,15 @@
     <div class="faq reveal">
       <details>
         <summary>Che cos’è Reality Architecture?</summary>
-        <div><p>È il mio modo di lavorare sul punto a cui torni sempre: nel lavoro, con i soldi, nel corpo, negli affetti. Non aggiungiamo un altro metodo. Guardiamo chi credi di essere e quanto ti permetti di tenere, e da lì scegli come vivere il momento in cui di solito torni indietro.</p></div>
+        <div><p>È il mio modo di lavorare sulla parte di te che frena proprio quando sei a un passo: con i soldi, nel corpo, negli affetti. Non ne parliamo per ore. La andiamo a sentire nel corpo nel momento in cui scatta (lo stomaco che si chiude, il respiro che si ferma) e la sciogliamo lì, in diretta. Così cambia la reazione automatica, non solo l’idea che hai di te.</p></div>
       </details>
       <details>
-        <summary>È l’ennesimo corso di mindset?</summary>
-        <div><p>No. Niente affermazioni da ripetere, niente «pensa positivo», niente frequenze. Lavoriamo su momenti precisi della tua giornata, con pratiche di pochi minuti che puoi fare subito.</p></div>
+        <summary>È l’ennesima roba di mindset?</summary>
+        <div><p>No. Il mindset lavora sui pensieri. Qui si lavora un piano più sotto, nel sistema nervoso e nelle emozioni, con esperienze guidate in cui senti la reazione vera e la vedi cambiare mentre succede. Niente affermazioni da ripetere, niente «pensa positivo», niente frequenze: pratiche di pochi minuti, dentro la tua giornata vera.</p></div>
       </details>
       <details>
         <summary>Il quiz è gratuito? Quanto dura?</summary>
-        <div><p>Sì, è gratuito e bastano pochi minuti. Alla fine vedi il tuo risultato: in quale area torni indietro e da dove ripartire.</p></div>
+        <div><p>Sì, è gratuito e bastano pochi minuti. Alla fine vedi il tuo risultato: in quale area torni indietro e da dove ripartire. Se vuoi arrivarci preparato, prima leggi <a href="https://www.realityarchitecture.it/lo-specchio-breve?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=faq">Il Distillato</a>: quindici pagine gratuite del mio libro.</p></div>
       </details>
       <details>
         <summary>Vale anche per il corpo e le relazioni, non solo per i soldi?</summary>
@@ -367,14 +381,42 @@
         <div><p>Il quiz e Il Distillato sono gratuiti. E sul libro Lo Specchio c’è la mia garanzia di 30 giorni: se non fa per te, ti restituisco i soldi, senza domande.</p></div>
       </details>
       <details>
-        <summary>Posso sentirti al telefono prima di scegliere?</summary>
-        <div><p>Non faccio telefonate: preferisco dare tutto il tempo alle persone che seguo. Per lavorare con me si entra dalla candidatura: la leggo io, una per una, e ti rispondo entro 24 ore per email. Per qualsiasi altra domanda, scrivi a <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a>.</p></div>
+        <summary>Posso parlare con qualcuno prima di scegliere?</summary>
+        <div><p>Sì. Prenoti una chiamata gratuita di 40 minuti con una persona del mio team: scegli tu giorno e ora dal calendario e ti chiamiamo al telefono. Guardate insieme il punto preciso in cui ti fermi e capisci se lavorare con me fa per te. <a href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=faq"><strong>Prenota una chiamata con il mio team</strong></a>. Per qualsiasi altra domanda, scrivi a <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a>.</p></div>
       </details>
       <details>
         <summary>Prometti risultati?</summary>
         <div><p>No. Ti do un modo chiaro per vedere il punto in cui torni indietro e degli strumenti semplici per scegliere diversamente in quel momento. Quello che succede dopo dipende da te e dalla tua vita.</p></div>
       </details>
     </div>
+  </div>
+</section>
+
+<!-- DISTILLATO (26/12: prima del quiz) -->
+<section class="sec sec--crema dist" id="distillato" aria-labelledby="dist-t">
+  <div class="wrap dist__g">
+    <div class="dist__txt">
+      <p class="eyebrow eyebrow--scuro reveal">Gratis · 15 pagine del libro</p>
+      <h2 class="h2 reveal" id="dist-t" style="--d:.06s">Trova la frase che ti riporta<br><em>sempre al punto di prima.</em></h2>
+      <p class="lead lead--scuro reveal" style="--d:.12s">Ho preso Lo Specchio, il mio libro, e ne ho tenuto quindici pagine. Le apri sul telefono, la riconosci mentre leggi. E stasera allenti il primo nodo: tre passi, una decina di minuti, senza imparare niente a memoria.</p>
+      <ul class="dist__lista reveal">
+        <li><b>Pagina 6.</b> La domanda di otto parole che mi sono fatto una notte, dopo tre mesi a zero. Da lì è cambiato tutto: i soldi, il corpo, la donna che stavo per perdere.</li>
+        <li><b>Pagina 8.</b> Sei frasi. Le leggi una alla volta. Quando arrivi alla tua lo senti, perché qualcosa dentro si stringe.</li>
+        <li><b>Pagina 9.</b> Perché la stretta torna anche quando con la testa hai già capito tutto. E il punto esatto in cui va a nascondersi.</li>
+        <li><b>Pagina 11.</b> Il respiro da fare cinque volte prima di aprire l’app della banca, dopo una lite o la sera davanti al frigo.</li>
+        <li><b>Pagina 12.</b> Il tuo numero, prima e dopo: da 0 a 10, quanto ti stringe. Se scende anche di un punto, lo vedi con i tuoi occhi.</li>
+      </ul>
+      <div class="dist__cta reveal">
+        <a class="btn btn--oro btn--lg" href="https://www.realityarchitecture.it/lo-specchio-breve?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=distillato-home">Sì, voglio Il Distillato gratis <span class="arrow" aria-hidden="true">→</span></a>
+        <p>Nome ed email, e lo stai già leggendo. Poi fai il quiz e vedi in quale area scatta di più.</p>
+      </div>
+    </div>
+    <figure class="dist__q reveal" style="--d:.1s">
+      <blockquote><p>«Mi è sembrato che quelle righe le avessi scritte io.»</p></blockquote>
+      <figcaption>Enrico, dopo aver sfogliato il libro</figcaption>
+      <blockquote><p>«Ho letto l’introduzione e mi è venuto da piangere.»</p></blockquote>
+      <figcaption>Elena</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -387,7 +429,7 @@
     <p class="eyebrow reveal">Il primo passo</p>
     <h2 class="h1 reveal" id="fin-t" style="--d:.06s">Bastano pochi minuti<br><em>per vedere dove scatta.</em></h2>
     <p class="lead reveal" style="--d:.12s">Il quiz ti mostra il tuo punto di ritorno. Da lì, scegli tu.</p>
-    <div class="reveal" style="--d:.18s"><a class="btn btn--oro btn--lg" href="https://www.realityarchitecture.it/test-allineamento?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=quiz">Fai il quiz gratuito <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="finale__cta reveal" style="--d:.18s"><a class="btn btn--oro btn--lg" href="https://www.realityarchitecture.it/test-allineamento?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=quiz">Fai il quiz gratuito <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost btn--lg" href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=finale"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>Prenota una chiamata con il mio team</a></div>
     <div class="contatto reveal" style="--d:.24s">
       <picture>
         <source type="image/webp" srcset="img/marco-avatar.webp">
@@ -395,7 +437,7 @@
       </picture>
       <div>
         <p class="contatto__t">Hai una domanda?</p>
-        <p>Scrivi a <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a>. Rispondiamo per email.</p>
+        <p>Scrivi a <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a>. Oppure <a href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=contatti">prenota una chiamata con il mio team</a>: 40 minuti al telefono, gratis.</p>
       </div>
     </div>
   </div>
@@ -410,7 +452,8 @@
         <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 36V18a14 14 0 0 1 28 0v18" fill="none" stroke="#C9973F" stroke-width="2.2"/><path d="M13 36V19a7 7 0 0 1 14 0v17" fill="none" stroke="#C9973F" stroke-width="1.4" opacity=".7"/><circle cx="20" cy="21" r="2" fill="#E8C46A"/></svg>
         <span class="logo__txt">Reality <em>Architecture</em></span>
       </a>
-      <p class="foot__p">Il metodo di Marco Gentile su identità e contenitore.</p>
+      <p class="foot__p">Il metodo di Marco Gentile per sciogliere l’autosabotaggio nel corpo, lì dove nasce.</p>
+      <ul class="social" aria-label="Marco Gentile sui social"><li><a href="https://www.facebook.com/MarcoIXM" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V13h2.8v8h3.1z"/></svg></a></li><li><a href="https://www.instagram.com/marcogentile.ra/" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a></li><li><a href="https://www.tiktok.com/@marco.moneymentor" target="_blank" rel="noopener me" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.2 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5.1-2.8-.4-4-1.2v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.6 2.3V3h3.1z"/></svg></a></li><li><a href="https://www.youtube.com/@marcoixm" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a></li><li><a href="https://www.linkedin.com/in/marco-gentile-sblocco/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM3.1 9.5h3.8V21H3.1V9.5zm6.2 0h3.6v1.6h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8V21h-3.8v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21H9.3V9.5z"/></svg></a></li></ul>
     </div>
     <nav class="foot__nav" aria-label="Link del sito">
       <a href="#metodo">Il metodo</a>
@@ -419,6 +462,7 @@
       <a href="#risorse">Risorse</a>
       <a href="#faq">Domande</a>
       <a href="https://www.realityarchitecture.it/blog">Blog</a>
+      <a href="https://www.realityarchitecture.it/chiamata?utm_source=sito&amp;utm_medium=organico&amp;utm_campaign=sito&amp;utm_content=footer">Prenota una chiamata con il mio team</a>
       <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a>
     </nav>
     <nav class="foot__nav" aria-label="Note legali">
