@@ -1,6 +1,17 @@
-# Il sito (realityarchitecture.it) e il blog (www.realityarchitecture.it/blog) stanno su due indirizzi diversi:
-# la seconda sitemap qui sotto è quella che Systeme genera per www, blog compreso.
+# Il sito (realityarchitecture.it) e il blog (www.realityarchitecture.it/blog) stanno su due indirizzi diversi.
+# La prima sitemap elenca solo pagine finali (risposta 200, canonical uguale a se stesse): sito + tutti gli articoli del blog.
+# La seconda è quella che Systeme genera da solo per www (blog e pagine dei funnel).
+# Motori di ricerca e motori di risposta AI: tutti benvenuti.
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: GPTBot
@@ -9,16 +20,31 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://realityarchitecture.it/sitemap.xml
