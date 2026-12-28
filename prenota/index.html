@@ -1,0 +1,204 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prenota la chiamata · Reality Architecture</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Scegli giorno e ora: ti chiama una persona del team di Marco Gentile. 30 minuti, al telefono.">
+<meta property="og:title" content="Prenota la chiamata con il team di Marco Gentile">
+<meta property="og:description" content="Scegli giorno e ora: 30 minuti al telefono.">
+<meta property="og:image" content="https://realityarchitecture.it/img/og.jpg">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+:root{--viola:#3B1F5C;--oro:#C9973F;--oro-scuro:#A8762D;--crema:#FBF7F0;--crema-2:#F3EADB;--inchiostro:#1D1A17;--grigio:#5D564E;--bianco:#FFFDF9;--bordo:#E8DFD0;--display:'Lora',Georgia,serif;--testo:'Poppins','Helvetica Neue',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--inchiostro);font-family:var(--testo);font-weight:300;font-size:1.02rem;line-height:1.6}
+.fascia{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:36rem;margin:0 auto}
+h1,h2{font-family:var(--display);color:var(--viola);line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}strong{font-weight:600}
+.apertura{background:var(--viola);color:#EFE6F6;padding-block:1.8rem 2rem}
+.etichetta{font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.apertura h1{color:var(--bianco);font-size:clamp(1.7rem,6vw,2.3rem);font-weight:600;margin-top:.6rem}
+.apertura p{margin-top:.8rem}
+.punti{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}
+.punti li{padding-left:1.5rem;position:relative}.punti li:before{content:"";position:absolute;left:0;top:.55rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--oro)}
+main{padding-block:1.6rem 2.5rem}
+.passo{margin-bottom:1.6rem}
+.passo h2{font-size:1.2rem;font-weight:600;margin-bottom:.8rem;display:flex;gap:.6rem;align-items:center}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--viola);color:var(--bianco);font-family:var(--testo);font-size:.85rem;font-weight:600;flex:none}
+.giorni{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .6rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.giorno{flex:none;scroll-snap-align:start;min-width:4.6rem;padding:.6rem .5rem;border:1.5px solid var(--bordo);background:var(--bianco);border-radius:14px;text-align:center;font:inherit;color:var(--inchiostro);cursor:pointer;line-height:1.25}
+.giorno b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--viola)}
+.giorno small{display:block;font-size:.75rem;color:var(--grigio)}
+.giorno[aria-pressed=true]{background:var(--viola);border-color:var(--viola);color:var(--bianco)}
+.giorno[aria-pressed=true] b,.giorno[aria-pressed=true] small{color:var(--bianco)}
+.orari{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem}
+.ora{padding:.75rem .3rem;border:1.5px solid var(--bordo);background:var(--bianco);border-radius:12px;font:inherit;font-weight:500;color:var(--viola);cursor:pointer;min-height:48px}
+.ora[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:var(--viola)}
+.giorno:focus-visible,.ora:focus-visible,.bottone:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.scelta{background:var(--crema-2);border-radius:12px;padding:.7rem .9rem;font-weight:500;color:var(--viola);margin-bottom:1rem}
+.campo{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+label{font-weight:500;font-size:.95rem}
+label span{font-weight:300;color:var(--grigio);font-size:.85rem}
+input,textarea{font:inherit;font-weight:400;font-size:16px;padding:.8rem .9rem;border:1.5px solid var(--bordo);border-radius:12px;background:var(--bianco);color:var(--inchiostro);width:100%}
+textarea{min-height:5.5rem;resize:vertical}
+.aiuto{font-size:.82rem;color:var(--grigio)}
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bottone{display:block;width:100%;background:var(--oro);color:var(--viola);font:inherit;font-weight:600;font-size:1.08rem;border:0;padding:1rem 1.4rem;border-radius:999px;cursor:pointer;text-align:center;text-decoration:none;min-height:52px}
+.bottone[disabled]{opacity:.6;cursor:wait}
+.secondario{background:transparent;border:1.5px solid var(--viola);color:var(--viola);margin-top:.7rem}
+.errore{color:#9B2C2C;font-weight:500;font-size:.92rem;margin:.2rem 0 .8rem}
+.stato{color:var(--grigio);padding:1rem 0}
+.fatto{background:var(--bianco);border:2px solid var(--oro);border-radius:18px;padding:1.4rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.fatto h2{font-size:1.5rem}
+.piccolo{font-size:.85rem;color:var(--grigio)}
+footer{padding-block:1.5rem 3rem;font-size:.78rem;color:var(--grigio)}footer a{color:var(--grigio)}
+[hidden]{display:none!important}
+</style>
+</head><body>
+<header class="apertura fascia"><div class="col">
+<div class="etichetta">Reality Architecture · chiamata di chiarezza</div>
+<h1>Scegli quando ci sentiamo</h1>
+<p>Una telefonata di 30 minuti con una persona del mio team. Guardiamo insieme dove sei oggi, cosa vuoi ottenere e qual è il passo giusto per te.</p>
+<ul class="punti"><li>Al telefono: ti chiamiamo noi all'ora che scegli</li><li>Ti servono un minuto per prenotare e il tuo numero WhatsApp</li></ul>
+</div></header>
+<main class="fascia"><div class="col">
+<div id="prenota">
+ <section class="passo" aria-labelledby="t1"><h2 id="t1"><span class="num">1</span>Il giorno</h2>
+  <div id="giorni" class="giorni" role="group" aria-label="Giorni disponibili"></div>
+  <p id="caricamento" class="stato">Carico gli orari liberi…</p>
+ </section>
+ <section class="passo" aria-labelledby="t2" id="s2" hidden><h2 id="t2"><span class="num">2</span>L'ora <span class="piccolo" style="font-family:var(--testo);font-weight:300">(ora italiana)</span></h2>
+  <div id="orari" class="orari" role="group" aria-label="Orari disponibili"></div>
+ </section>
+ <section class="passo" aria-labelledby="t3" id="s3" hidden><h2 id="t3"><span class="num">3</span>I tuoi dati</h2>
+  <p class="scelta" id="riepilogo"></p>
+  <form id="modulo" novalidate>
+   <div class="campo"><label for="nome">Nome e cognome</label><input id="nome" name="nome" autocomplete="name" required maxlength="80"></div>
+   <div class="campo"><label for="tel">Numero WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="333 123 4567" required maxlength="20"><span class="aiuto">Ti chiamiamo su questo numero. Da fuori Italia aggiungi il prefisso (es. +41).</span></div>
+   <div class="campo"><label for="email">Email <span>(facoltativa: ti mandiamo conferma e promemoria)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+   <div class="campo"><label for="domanda">C'è una cosa che vuoi chiarire? <span>(facoltativo)</span></label><textarea id="domanda" name="domanda" maxlength="500" placeholder="Scrivila in una riga"></textarea></div>
+   <div class="trappola" aria-hidden="true"><label for="sito">Sito</label><input id="sito" name="sito" tabindex="-1" autocomplete="off"></div>
+   <p id="errore" class="errore" role="alert" hidden></p>
+   <button class="bottone" id="invia" type="submit">Conferma la chiamata</button>
+   <p class="piccolo" style="margin-top:.7rem">Usiamo i tuoi dati solo per questa chiamata. <a href="https://www.realityarchitecture.it/privacy" style="color:var(--grigio)">Privacy</a></p>
+  </form>
+ </section>
+</div>
+<section id="conferma" class="fatto" hidden aria-live="polite">
+ <div class="etichetta" style="color:var(--oro-scuro)">Prenotazione fatta</div>
+ <h2 id="c-titolo"></h2>
+ <p id="c-chi"></p>
+ <p>La mattina della chiamata ti scriviamo su WhatsApp: rispondi <strong>«confermo»</strong> e ci sentiamo all'ora fissata.</p>
+ <p id="c-email" class="piccolo"></p>
+ <a class="bottone" id="c-cal" href="#" target="_blank" rel="noopener">Aggiungi al tuo calendario</a>
+</section>
+</div></main>
+<footer class="fascia"><div class="col">Reality Architecture · DE ABUNDANTIA S.R.L. · <a href="mailto:info@realityarchitecture.it">info@realityarchitecture.it</a> · <a href="https://www.realityarchitecture.it/privacy">Privacy</a> · <a href="#" onclick="window.raCookie&&raCookie();return false">Preferenze cookie</a></div></footer>
+<script>
+(function(){
+var MOTORE='https://script.google.com/macros/s/AKfycbw80gn86fgdLIo72Vv143xT3Tz_SL9NsSXYHbPsD95k80aR1SaiJlmG23uf8Uf_KcschQ/exec';
+var q=new URLSearchParams(location.search), $=function(i){return document.getElementById(i)};
+var dati=null, giornoSel=null, oraSel=null;
+['nome','tel','email'].forEach(function(k){if(q.get(k))$(k).value=q.get(k)});
+var fonte=[q.get('utm_source'),q.get('utm_content')||q.get('da')].filter(Boolean).join(':')||(document.referrer?(new URL(document.referrer)).hostname:'diretto');
+function etich(g){return g.giorno.charAt(0).toUpperCase()+g.giorno.slice(1)+' '+g.numero+' '+g.mese}
+function carica(){
+ $('caricamento').hidden=false;$('caricamento').textContent='Carico gli orari liberi…';
+ fetch(MOTORE+'?a=orari',{redirect:'follow'}).then(function(r){return r.json()}).then(function(d){
+  if(!d.ok)throw new Error(d.errore||'errore');
+  dati=d.giorni;mostraGiorni();
+ }).catch(function(){$('caricamento').innerHTML='Non riesco a caricare gli orari. <a href="" style="color:var(--oro-scuro);font-weight:600">Ricarica la pagina</a> o scrivici a <a href="mailto:info@realityarchitecture.it" style="color:var(--oro-scuro)">info@realityarchitecture.it</a>.'});
+}
+function mostraGiorni(){
+ var box=$('giorni');box.innerHTML='';
+ if(!dati.length){$('caricamento').innerHTML='In questi giorni gli orari sono tutti presi. Scrivici a <a href="mailto:info@realityarchitecture.it" style="color:var(--oro-scuro)">info@realityarchitecture.it</a> e ti troviamo uno spazio.';return}
+ $('caricamento').hidden=true;
+ dati.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.className='giorno';b.setAttribute('aria-pressed','false');
+  b.innerHTML='<small>'+g.giorno.slice(0,3)+'</small><b>'+g.numero+'</b><small>'+g.mese.slice(0,3)+'</small>';b.setAttribute('aria-label',etich(g));
+  b.onclick=function(){scegliGiorno(i)};box.appendChild(b)});
+ if(giornoSel!==null&&dati[giornoSel])scegliGiorno(giornoSel);else scegliGiorno(0,true);
+}
+function scegliGiorno(i,silenzioso){
+ giornoSel=i;oraSel=null;$('s3').hidden=true;
+ [].forEach.call($('giorni').children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+ var g=dati[i],box=$('orari');box.innerHTML='';
+ g.orari.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='ora';b.textContent=o;b.setAttribute('aria-pressed','false');
+  b.onclick=function(){scegliOra(o,b)};box.appendChild(b)});
+ $('s2').hidden=false;
+ if(!silenzioso)$('s2').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function scegliOra(o,b){
+ oraSel=o;[].forEach.call($('orari').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+ $('riepilogo').textContent=etich(dati[giornoSel])+' alle '+o;$('s3').hidden=false;$('errore').hidden=true;
+ $('s3').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function errore(t){var e=$('errore');e.textContent=t;e.hidden=false}
+$('modulo').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var nome=$('nome').value.trim(),tel=$('tel').value.replace(/[^\d+]/g,''),email=$('email').value.trim();
+ if(nome.length<2){errore('Scrivi il tuo nome.');$('nome').focus();return}
+ if(tel.replace(/\D/g,'').length<9){errore('Controlla il numero WhatsApp: servono almeno 9 cifre.');$('tel').focus();return}
+ if(email&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)){errore('Controlla l\'email, oppure lasciala vuota.');$('email').focus();return}
+ var btn=$('invia');btn.disabled=true;btn.textContent='Prenoto…';$('errore').hidden=true;
+ var g=dati[giornoSel];
+ fetch(MOTORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow',
+  body:JSON.stringify({a:'prenota',nome:nome,tel:tel,email:email,domanda:$('domanda').value.trim(),data:g.data,ora:oraSel,sito:$('sito').value,fonte:fonte})})
+ .then(function(r){return r.json()}).then(function(d){
+  btn.disabled=false;btn.textContent='Conferma la chiamata';
+  if(d.ok){fatto(d,g,email);return}
+  if(d.errore==='preso'){errore('Quest\'orario è appena stato preso. Scegline un altro qui sopra.');carica();return}
+  if(d.errore==='telefono'){errore('Controlla il numero WhatsApp.');return}
+  if(d.errore==='email'){errore('Controlla l\'email, oppure lasciala vuota.');return}
+  errore('Qualcosa non è andato. Riprova tra un attimo o scrivici a info@realityarchitecture.it.');
+ }).catch(function(){btn.disabled=false;btn.textContent='Conferma la chiamata';errore('Connessione assente o lenta. Riprova tra un attimo.')});
+});
+function fatto(d,g,email){
+ $('prenota').hidden=true;$('conferma').hidden=false;
+ $('c-titolo').textContent=(d.gia?'Hai già una chiamata: ':'Ci sentiamo ')+d.quando;
+ $('c-chi').innerHTML='Ti chiama <strong>'+d.venditore+'</strong> del mio team'+(d.numero?' dal numero <strong>'+d.numero+'</strong>. Salvalo in rubrica, così la chiamata ti arriva.':'.');
+ $('c-email').textContent=email&&!d.gia?'Ti ho mandato la conferma per email (guarda anche in Spam o Promozioni).':'';
+ var oraUsata=d.gia?null:oraSel;
+ if(oraUsata){var p=g.data.replace(/-/g,''),h=oraUsata.replace(':',''),hf=('0'+(+oraUsata.slice(0,2)+(oraUsata.slice(3)==='30'?1:0))).slice(-2)+(oraUsata.slice(3)==='30'?'00':'30');
+  $('c-cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Chiamata con '+d.venditore+' (Reality Architecture)')+'&dates='+p+'T'+h+'00/'+p+'T'+hf+'00&ctz=Europe/Rome&details='+encodeURIComponent('Ti chiama '+d.venditore+(d.numero?' dal numero '+d.numero:'')+'.');}
+ else $('c-cal').hidden=true;
+ window.scrollTo({top:0,behavior:'smooth'});
+ try{if(window.fbq&&!d.gia)fbq('track','Schedule')}catch(e){}
+}
+carica();
+})();
+</script>
+<!-- MATE · pixel + banner cookie per le pagine Systeme senza quiz (checkout, OTO, grazie). Va nel "codice header" della pagina.
+     Stessa scelta del quiz: localStorage 'mate_cookie' (si/no), valida su tutte le pagine dello stesso dominio.
+     Evento della pagina: window.MATE_EVENTO = {nome:'Purchase', valore:9} impostato PRIMA di questo blocco (solo nelle pagine di grazie). -->
+<script>
+(function(){
+var PIXEL_ID='1808505083359613', PRIVACY_URL='https://www.realityarchitecture.it/privacy';
+function ck(){var v='',m=document.cookie.match(/(?:^|; )mate_cookie=(si|no|x)(?:;|$)/);if(m){v=m[1]==='x'?'':m[1];try{if(v)localStorage.setItem('mate_cookie',v);else localStorage['removeItem']('mate_cookie')}catch(e){}return v}try{v=localStorage.getItem('mate_cookie')||''}catch(e){}return v}
+function ckSet(v){try{localStorage.setItem('mate_cookie',v)}catch(e){}try{document.cookie='mate_cookie='+v+'; domain=.realityarchitecture.it; path=/; SameSite=Lax; Secure; max-age=15552000'}catch(e){}}
+var fatto=0;
+function px(){if(fatto||ck()!=='si')return;fatto=1;
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',PIXEL_ID);fbq('track','PageView');
+ var ev=window.MATE_EVENTO;if(ev&&ev.nome){var k='mate_ev_'+ev.nome+'_'+location.pathname;var gia=0;try{gia=sessionStorage.getItem(k)}catch(e){}
+  if(!gia){fbq('track',ev.nome,ev.valore?{value:ev.valore,currency:'EUR',content_name:ev.prodotto||''}:{});try{sessionStorage.setItem(k,'1')}catch(e){}}}}
+function raCkSpazio(d){var b=document.body,s=window.__raCkS;if(s){removeEventListener('scroll',s);removeEventListener('resize',s);window.__raCkS=null}if(!b)return;if(!d){if(b.hasAttribute('data-ra-pb')){b.style.paddingBottom=b.getAttribute('data-ra-pb');b.removeAttribute('data-ra-pb')}return}if(!b.hasAttribute('data-ra-pb'))b.setAttribute('data-ra-pb',b.style.paddingBottom||'');s=function(){if(!d.isConnected)return;var o=0;[].forEach.call(document.querySelectorAll('#raBarra,.ra-barra,#mate-bar'),function(x){var r=x.getBoundingClientRect(),p=getComputedStyle(x).position;if(r.height&&(p=='fixed'||p=='sticky')&&r.top<innerHeight&&r.bottom>innerHeight-4)o=Math.max(o,innerHeight-r.top)});d.style.bottom=(12+o)+'px';b.style.paddingBottom=(d.offsetHeight+24+o)+'px'};window.__raCkS=s;addEventListener('scroll',s,{passive:true});addEventListener('resize',s);s();setTimeout(s,400)}
+function banner(){if(ck()||document.getElementById('mate-ck'))return;
+ var d=document.createElement('div');d.id='mate-ck';
+ d.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:rgba(29,26,23,.96);color:#FBF7F0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font:13px/1.35 Poppins,system-ui,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center');
+ /* 19/10 (Marco via COO): barra sottile in basso invece del riquadro; i due pulsanti restano uguali per peso e colore del bordo (Garante 2021) */
+ d.innerHTML='<span style="flex:1 1 200px;min-width:0">Mi aiuti con un clic? I cookie di Meta mi dicono quali annunci sono utili, così li mostro meno a chi non interessano. Scegli tu. <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener" style="color:#C9973F">Informativa</a></span>'+
+  '<span style="display:flex;gap:8px"><button data-ck="si" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Accetto</button><button data-ck="no" style="min-height:40px;min-width:92px;padding:6px 12px;font-size:14px;border:1px solid #C9973F;border-radius:8px;background:transparent;color:#FBF7F0;font-weight:600;cursor:pointer">Rifiuto</button></span>';
+ d.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;ckSet(v);d.remove();raCkSpazio(null);if(v==='si')px()});
+ document.body.appendChild(d);raCkSpazio(d)}
+/* «Preferenze cookie» nel footer: cancella la scelta e i cookie di Meta, poi rimostra il banner (se il pixel era già partito ricarica, così resta spento) */
+window.raCookie=function(){var era=fatto;try{localStorage.removeItem('mate_cookie')}catch(e){}try{document.cookie='mate_cookie=x; domain=.realityarchitecture.it; path=/; SameSite=Lax; Secure; max-age=15552000'}catch(e){}
+ var h=location.hostname.replace(/^www\./,'');['_fbp','_fbc'].forEach(function(n){[h,'.'+h,location.hostname].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain='+d});document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'});
+ if(era){location.reload();return}var v=document.getElementById('mate-ck');if(v)v.remove();banner()};
+px();
+if(document.body)banner();else document.addEventListener('DOMContentLoaded',banner);
+window.addEventListener('load',function(){setTimeout(banner,1200)});
+})();
+</script>
+</body></html>
